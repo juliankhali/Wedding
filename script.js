@@ -30,11 +30,11 @@ const CONFIG = {
 
   // Program (times are shown with Eastern Arabic digits)
   timeline: [
-    { time: "16:30", text: "دەستپێکی ئاهەنگ" },
-    { time: "18:00", text: "کاتی وێنەگرتن لەگەڵ بووک و زاوا" },
-    { time: "20:00", text: "نانی ئێوارە" },
-    { time: "21:00", text: "بەردەوامی ئاهەنگەکە" },
-    { time: "23:00", text: "کۆتایی ئاهەنگەکە" },
+    { time: "16:30", text: "دەستپێکی ئاهەنگ", icon: "rings" },
+    { time: "18:00", text: "کاتی وێنەگرتن لەگەڵ بووک و زاوا", icon: "camera" },
+    { time: "20:00", text: "نانی ئێوارە", icon: "dinner" },
+    { time: "21:00", text: "بەردەوامی ئاهەنگەکە", icon: "music" },
+    { time: "23:00", text: "کۆتایی ئاهەنگەکە", icon: "moon" },
   ],
 
   // Place
@@ -49,6 +49,7 @@ const CONFIG = {
   dress: {
     text: "بۆ ڕازاندنەوەی زیاتری شەوەکەمان، تکایە بە پۆشاکی فەرمی و ڕێک و پێک ئامادەبن، بۆ ئەوەی هەموومان شەوێکی جوان و لەبیرنەکراو بژین.",
     colors: ["#1b1b1f", "#f3ecdc", "#e6b422", "#a9c1ea", "#2d4db3"], // black, ivory, gold, light blue, royal blue
+    names: ["ڕەش", "عاجی", "ئاڵتوونی", "شینی کاڵ", "شینی شاهانە"],
   },
 
   // WhatsApp confirmation (number in international format, digits only)
@@ -56,6 +57,11 @@ const CONFIG = {
     number: "9647500000000",
     message: "سڵاو 🌸 بە خۆشحاڵییەوە دڵنیاتان دەکەمەوە کە لە ئاهەنگی گواستنەوەی ئارام و شیلان ئامادە دەبم.",
   },
+
+  // Short line above the WhatsApp button
+  rsvpNote: "تکایە تا ١ی تشرینی یەکەم ئاگادارمان بکەنەوە، بۆ ئەوەی شوێنێکی تایبەتتان بۆ ئامادە بکەین.",
+  // Written under the welcome letter
+  signature: "بە خۆشەویستییەوە",
 
   closing: "لەگەڵ سوپاسی بێ پایان بۆ هەموو ئەو کەسانەی کە لەم ڕۆژە تایبەتەدا هاوبەشی خۆشییەکانمان دەبن. ئامادەبوونتان دەرگای خۆشحاڵییەکانمان زیاتر دەکاتەوە.",
 
@@ -121,12 +127,32 @@ const CONFIG = {
   $("#loc-addr").textContent = C.venue.address;
   $("#map-btn").href = C.venue.mapsUrl;
   $("#dress-text").textContent = C.dress.text;
-  $("#sw").innerHTML = C.dress.colors.map((c) => `<i style="background:${esc(c)}"></i>`).join("");
+  $("#sw").innerHTML = C.dress.colors.map((c, i) => `<span class="sw__chip"><i style="background:${esc(c)}"></i><small>${esc((C.dress.names || [])[i] || "")}</small></span>`).join("");
   $("#close-text").textContent = C.closing;
+  const weekday = ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"][start.getDay()];
+  const dmy = `${ar(start.getDate())} · ${ar(start.getMonth() + 1)} · ${ar(start.getFullYear())}`;
+  const hhmm = ar(`${start.getHours() > 12 ? start.getHours() - 12 : start.getHours()}:${pad2(start.getMinutes())}`);
+  $("#env-names").textContent = `${g} و ${b}`;
+  $("#env-date").textContent = dmy;
+  $("#env-card-names").textContent = `${g} و ${b}`;
+  $("#env-card-date").textContent = `${weekday} · ${dmy}`;
+  $("#cover-date").textContent = `${weekday} · ${dmy}`;
+  $("#date-day").textContent = `${weekday} · کاتژمێر ${hhmm}ی ئێوارە`;
+  $("#lt-sign").textContent = `${C.signature}، ${g} و ${b}`;
+  $("#close-names").textContent = `${g} و ${b}`;
+  $("#close-date").textContent = dmy;
+  $("#rsvp-note").textContent = C.rsvpNote;
   $("#wa-btn").href = `https://wa.me/${C.whatsapp.number}?text=${encodeURIComponent(C.whatsapp.message)}`;
 
+  const ICONS = {
+    rings: '<circle cx="9.5" cy="14" r="5.2"/><circle cx="14.5" cy="14" r="5.2"/><path d="M12.2 6.4l2.3-2.4 2.3 2.4-2.3 2.2z"/>',
+    camera: '<rect x="3.5" y="7" width="17" height="12" rx="2.6"/><circle cx="12" cy="13" r="3.4"/><path d="M8.5 7l1.4-2.4h4.2L15.5 7"/>',
+    dinner: '<path d="M7 3.5v6.5M5 3.5v4.5a2 2 0 004 0V3.5M7 10v10.5"/><path d="M16.5 20.5V3.5c-2 1-3 3.6-3 6.5 0 1.6.9 2.6 3 2.6"/>',
+    music: '<path d="M9 18V6.5l10-2.2v11.5"/><circle cx="6.6" cy="18" r="2.4"/><circle cx="16.6" cy="15.8" r="2.4"/>',
+    moon: '<path d="M19.5 14.5A8 8 0 019.5 4.5a8 8 0 1010 10z"/><path d="M17 4.5l.6 1.3 1.4.2-1 1 .2 1.4-1.2-.7-1.2.7.2-1.4-1-1 1.4-.2z"/>',
+  };
   $("#tl").innerHTML = C.timeline.map((t, i) =>
-    `<li class="rv" style="--d:${(i * 0.08).toFixed(2)}s"><div class="it"><b>${ar(esc(t.time))}</b><span>${esc(t.text)}</span></div></li>`).join("");
+    `<li class="rv" style="--d:${(i * 0.08).toFixed(2)}s"><span class="tl__ic"><svg viewBox="0 0 24 24" aria-hidden="true">${ICONS[t.icon] || ICONS.rings}</svg></span><div class="it"><b>${ar(esc(t.time))}</b><span>${esc(t.text)}</span></div></li>`).join("");
 
   /* ---------- calendar (week starts on Saturday) ---------- */
   (function calendar() {
@@ -169,7 +195,7 @@ const CONFIG = {
     if (hasWide) document.documentElement.style.setProperty("--envimg-wide", `url("${I.envelopeWide}")`);
     // seal
     if (hasSeal) { $("#seal").classList.add("pic"); $("#seal").innerHTML = `<img src="${esc(I.seal)}" alt="" /><span class="seal__ini" dir="ltr">${esc(C.initials)}</span>`; }
-    else $("#seal").innerHTML = ART.sealSVG(esc(C.initials));
+    else { const sv = ART.sealSVG(esc(C.initials)); $("#seal").innerHTML = `<span class="seal__half seal__half--r">${sv}</span><span class="seal__half seal__half--l">${sv}</span>`; }
     // watercolor clouds (picture) instead of the drawn ones
     if (hasClouds) { document.documentElement.style.setProperty("--cloudimg", `url("${I.clouds}")`); document.body.classList.add("cloud-photo"); }
     // cover / couple / photo
@@ -398,7 +424,7 @@ const CONFIG = {
         const w = cv.width, h = cv.height;
         cx.globalCompositeOperation = "source-over";
         const gr = cx.createLinearGradient(0, 0, w, h);
-        gr.addColorStop(0, "#d9e5fb"); gr.addColorStop(0.45, "#bccff4"); gr.addColorStop(0.75, "#c9d9f7"); gr.addColorStop(1, "#b3c7f0");
+        gr.addColorStop(0, "#b8893a"); gr.addColorStop(0.3, "#f1d88f"); gr.addColorStop(0.55, "#c99a44"); gr.addColorStop(0.8, "#f6e2a6"); gr.addColorStop(1, "#a9792c");
         cx.fillStyle = gr; cx.fillRect(0, 0, w, h);
         const band = cx.createLinearGradient(0, h, w, 0); // a soft diagonal shine, like foil
         band.addColorStop(0.3, "rgba(255,255,255,0)"); band.addColorStop(0.5, "rgba(255,255,255,.55)"); band.addColorStop(0.7, "rgba(255,255,255,0)");
@@ -407,7 +433,7 @@ const CONFIG = {
           cx.fillStyle = `rgba(255,255,255,${(0.15 + Math.random() * 0.35).toFixed(2)})`;
           cx.beginPath(); cx.arc(Math.random() * w, Math.random() * h, (0.6 + Math.random() * 1.6) * dpr, 0, 6.283); cx.fill();
         }
-        cx.fillStyle = "rgba(45,77,179,.16)"; cx.font = `700 ${Math.round(h * 0.42)}px Vazirmatn, sans-serif`; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText("؟", w / 2, h / 2 + h * 0.03);
+        cx.fillStyle = "rgba(110,76,18,.28)"; cx.font = `700 ${Math.round(h * 0.42)}px Vazirmatn, sans-serif`; cx.textAlign = "center"; cx.textBaseline = "middle"; cx.fillText("؟", w / 2, h / 2 + h * 0.03);
       }
       function size() {
         const r = box.getBoundingClientRect(); dpr = Math.min(window.devicePixelRatio || 1, 3);
@@ -448,7 +474,7 @@ const CONFIG = {
     const cv = $("#confetti"), cx = cv.getContext("2d"), dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = innerWidth * dpr; cv.height = innerHeight * dpr;
     const r = $("#scratch").getBoundingClientRect(), ox = (r.left + r.width / 2) * dpr, oy = (r.top + r.height / 2) * dpr;
-    const colors = ["#2d4db3", "#6f86d6", "#f4c542", "#ff9dbd", "#a9c1ea", "#ffffff"];
+    const colors = ["#1f3584", "#d4a64a", "#f3d888", "#f4b6c4", "#a9c1ea", "#ffffff"];
     const ps = Array.from({ length: reduced ? 0 : 110 }, () => {
       const a = Math.random() * 6.283, s = (3 + Math.random() * 8) * dpr;
       return { x: ox, y: oy, vx: Math.cos(a) * s, vy: Math.sin(a) * s - 4 * dpr, w: (4 + Math.random() * 6) * dpr, h: (3 + Math.random() * 5) * dpr, rot: Math.random() * 6.283, vr: (Math.random() - 0.5) * 0.4, c: colors[Math.floor(Math.random() * colors.length)], star: Math.random() < 0.25 };
@@ -512,14 +538,29 @@ const CONFIG = {
   const env = $("#env"), seal = $("#seal"), page = $("#page");
   let opened = false;
   seal.addEventListener("pointerdown", () => { audioInit(); ctx?.resume(); });
+  function sparkle() {
+    if (reduced) return;
+    const box = $("#sparks"), r = seal.getBoundingClientRect(), er = env.getBoundingClientRect();
+    const cx = r.left + r.width / 2 - er.left, cy = r.top + r.height / 2 - er.top;
+    for (let i = 0; i < 26; i++) {
+      const p = document.createElement("i"), a = Math.random() * 6.283, d = r.width * (0.6 + Math.random() * 1.1);
+      p.style.cssText = `left:${cx}px;top:${cy}px;--tx:${(Math.cos(a) * d).toFixed(0)}px;--ty:${(Math.sin(a) * d).toFixed(0)}px;--s:${(3 + Math.random() * 5).toFixed(1)}px;--t:${(0.7 + Math.random() * 0.7).toFixed(2)}s`;
+      box.appendChild(p);
+    }
+    setTimeout(() => { box.innerHTML = ""; }, 1800);
+  }
   seal.addEventListener("click", async () => {
     if (opened) return; opened = true;
     audioInit(); playMusic();
-    env.classList.add("pressed"); sfx.crack();
+    env.classList.add("pressed"); sfx.crack(); sparkle();
     if (navigator.vibrate) navigator.vibrate([12, 30, 18]);
-    await wait(550);
+    await wait(380);
+    env.classList.add("break"); sfx.paper(0.5, 0.08);
+    await wait(620);
     env.classList.add("open"); sfx.paper(1.6, 0.16); sfx.chime();
-    await wait(1300);
+    await wait(1250);
+    env.classList.add("rise");
+    await wait(1100);
     scrollTo(0, 0);
     document.body.classList.remove("locked");
     page.setAttribute("aria-hidden", "false");
@@ -527,7 +568,7 @@ const CONFIG = {
     $$(".rv").forEach((el) => io.observe(el));
     parallax();
     env.classList.add("done");
-    await wait(1300);
+    await wait(1400);
     env.remove();
   });
 })();

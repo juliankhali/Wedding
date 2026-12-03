@@ -154,14 +154,31 @@ window.ART = (() => {
     return d + "Z";
   }
   function sealSVG(text) {
-    const dots = Array.from({ length: 40 }, (_, i) => { const a = (i / 40) * 6.283; return `<circle cx="${f(80 + Math.cos(a) * 47)}" cy="${f(80 + Math.sin(a) * 47)}" r="1.15"/>`; }).join("");
+    // Royal-blue wax with a gold laurel ring and gold-leaf initials
+    const R = rng(29);
+    const leafAt = (a, r, side, k) => {
+      const x = 80 + Math.cos(a) * r, y = 80 + Math.sin(a) * r, deg = a * 180 / Math.PI + 90 + side * 34;
+      const l = 9.5 * k, w = 3.6 * k;
+      return `<path transform="translate(${f(x)} ${f(y)}) rotate(${f(deg)})" d="M0 0 C${f(w)} ${f(-l * .3)} ${f(w * .8)} ${f(-l * .8)} 0 ${f(-l)} C${f(-w * .8)} ${f(-l * .8)} ${f(-w)} ${f(-l * .3)} 0 0Z"/>`;
+    };
+    let laurel = "";
+    for (const dir of [-1, 1]) {           // two branches meeting at the top
+      for (let i = 0; i < 9; i++) {
+        const t = i / 8, a = Math.PI / 2 + dir * (0.32 + t * 2.38), k = 1.05 - t * 0.35;
+        laurel += leafAt(a, 42.5, dir, k) + leafAt(a + dir * 0.13, 42.5, -dir, k * .82);
+      }
+    }
+    const flecks = Array.from({ length: 26 }, () => { const a = R() * 6.283, r = 57 + R() * 10; return `<circle cx="${f(80 + Math.cos(a) * r)}" cy="${f(80 + Math.sin(a) * r)}" r="${f(.5 + R() * 1.3)}" opacity="${f(.45 + R() * .5)}"/>`; }).join("");
+    const dots = Array.from({ length: 48 }, (_, i) => { const a = (i / 48) * 6.283; return `<circle cx="${f(80 + Math.cos(a) * 53)}" cy="${f(80 + Math.sin(a) * 53)}" r=".95"/>`; }).join("");
     return `<svg viewBox="0 0 160 160" aria-hidden="true">
-      <path d="${blob(80, 80, 68)}" fill="url(#waxg)" filter="url(#wax)"/>
-      <circle cx="80" cy="80" r="53" fill="#fbf5e6" filter="url(#waxpress)"/>
-      <circle cx="80" cy="80" r="50" fill="none" stroke="url(#gold)" stroke-width="2.6"/>
-      <circle cx="80" cy="80" r="43.5" fill="none" stroke="url(#gold)" stroke-width="1"/>
-      <g fill="url(#gold)">${dots}</g>
-      <text x="80" y="95" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="${text.length > 3 ? 40 : 48}" fill="url(#gold)" stroke="#a87a25" stroke-width=".35" direction="ltr">${text}</text>
+      <path d="${blob(80, 80, 72)}" fill="url(#waxg)" filter="url(#wax)"/>
+      <g fill="url(#gold)">${flecks}</g>
+      <circle cx="80" cy="80" r="56" fill="url(#waxg2)" filter="url(#waxpress)"/>
+      <circle cx="80" cy="80" r="56" fill="none" stroke="url(#gold)" stroke-width="2.4" filter="url(#emboss)"/>
+      <g fill="url(#gold)" opacity=".85">${dots}</g>
+      <g fill="url(#gold)" filter="url(#emboss)">${laurel}</g>
+      <path d="M80 30.5l2.2 3.4-2.2 3.4-2.2-3.4z" fill="url(#gold)"/>
+      <text x="80" y="${text.length > 3 ? 93 : 96}" text-anchor="middle" font-family="'Great Vibes', cursive" font-size="${text.length > 3 ? 36 : 44}" fill="url(#gold)" stroke="#6e4c12" stroke-width=".4" filter="url(#emboss)" direction="ltr">${text}</text>
     </svg>`;
   }
 

@@ -4,11 +4,11 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>بانگهێشتنامەی ئاهەنگی گواستنەوە</title>
-  <meta name="theme-color" content="#f6f7fc" />
+  <meta name="theme-color" content="#f7f1e6" />
   <meta name="description" content="بانگهێشتنامەی ئاهەنگی گواستنەوە" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Great+Vibes&family=Noto+Naskh+Arabic:wght@400;600&family=Vazirmatn:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Great+Vibes&family=Noto+Naskh+Arabic:wght@400;500;600;700&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
 </head>
 <body class="locked">
@@ -17,38 +17,66 @@
   <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
     <defs>
       <filter id="wax" x="-20%" y="-20%" width="140%" height="140%" color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="3.2" result="b"/>
-        <feDiffuseLighting in="b" surfaceScale="5" diffuseConstant="1.05" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="46"/></feDiffuseLighting>
-        <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.3" result="l"/>
-        <feSpecularLighting in="b" surfaceScale="5" specularConstant="1" specularExponent="26" lighting-color="#fffaf0" result="s"><fePointLight x="30" y="14" z="90"/></feSpecularLighting>
+        <feGaussianBlur in="SourceAlpha" stdDeviation="3.4" result="b"/>
+        <feDiffuseLighting in="b" surfaceScale="6" diffuseConstant="1.1" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="44"/></feDiffuseLighting>
+        <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.35" result="l"/>
+        <feSpecularLighting in="b" surfaceScale="6" specularConstant="1.1" specularExponent="22" lighting-color="#e8eeff" result="s"><fePointLight x="34" y="16" z="80"/></feSpecularLighting>
         <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
         <feComposite in="l" in2="SourceAlpha" operator="in" result="l2"/>
-        <feComposite in="l2" in2="s2" operator="arithmetic" k2="1" k3=".6"/>
+        <feComposite in="l2" in2="s2" operator="arithmetic" k2="1" k3=".55"/>
       </filter>
       <filter id="waxpress" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
-        <feGaussianBlur in="SourceAlpha" stdDeviation="1.6" result="b"/>
-        <feDiffuseLighting in="b" surfaceScale="-2.6" diffuseConstant="1" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="50"/></feDiffuseLighting>
-        <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.34" result="l"/>
+        <feGaussianBlur in="SourceAlpha" stdDeviation="1.8" result="b"/>
+        <feDiffuseLighting in="b" surfaceScale="-3" diffuseConstant="1" lighting-color="#fff" result="d"><feDistantLight azimuth="225" elevation="48"/></feDiffuseLighting>
+        <feComposite in="SourceGraphic" in2="d" operator="arithmetic" k1="1.4" result="l"/>
         <feComposite in="l" in2="SourceAlpha" operator="in"/>
       </filter>
+      <filter id="emboss" x="-10%" y="-10%" width="120%" height="120%" color-interpolation-filters="sRGB">
+        <feGaussianBlur in="SourceAlpha" stdDeviation=".6" result="b"/>
+        <feSpecularLighting in="b" surfaceScale="2.2" specularConstant=".9" specularExponent="18" lighting-color="#fff6d8" result="s"><feDistantLight azimuth="225" elevation="40"/></feSpecularLighting>
+        <feComposite in="s" in2="SourceAlpha" operator="in" result="s2"/>
+        <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="s2"/></feMerge>
+      </filter>
       <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#b8892e"/><stop offset=".35" stop-color="#f4d67e"/><stop offset=".55" stop-color="#d9a940"/><stop offset="1" stop-color="#a87a25"/>
+        <stop offset="0" stop-color="#a8782a"/><stop offset=".3" stop-color="#f6dc8e"/><stop offset=".5" stop-color="#c99536"/><stop offset=".75" stop-color="#f3d382"/><stop offset="1" stop-color="#9c6d22"/>
       </linearGradient>
-      <radialGradient id="waxg" cx="38%" cy="30%" r="80%">
-        <stop offset="0" stop-color="#fffdf7"/><stop offset=".6" stop-color="#f1e7d2"/><stop offset="1" stop-color="#d9cbb0"/>
+      <radialGradient id="waxg" cx="36%" cy="28%" r="82%">
+        <stop offset="0" stop-color="#4f72d6"/><stop offset=".45" stop-color="#25409a"/><stop offset="1" stop-color="#101d4f"/>
+      </radialGradient>
+      <radialGradient id="waxg2" cx="40%" cy="34%" r="78%">
+        <stop offset="0" stop-color="#3c5cc0"/><stop offset=".6" stop-color="#1f3584"/><stop offset="1" stop-color="#14245e"/>
       </radialGradient>
     </defs>
   </svg>
 
   <!-- 1 · ENVELOPE -->
   <section class="env" id="env" aria-label="Envelope">
-    <div class="env__glow" id="glow" aria-hidden="true"></div>
+    <div class="env__inside" aria-hidden="true">
+      <div class="env__liner"></div>
+      <div class="env__card" id="env-card">
+        <p class="env__card-k">بانگهێشتنامە</p>
+        <p class="env__card-n" id="env-card-names"></p>
+        <i class="env__card-orn"></i>
+        <p class="env__card-d" id="env-card-date"></p>
+      </div>
+    </div>
     <div class="env__flap env__flap--l" id="f-l"></div>
     <div class="env__flap env__flap--r" id="f-r"></div>
     <div class="env__flap env__flap--t" id="f-t"></div>
     <div class="env__flap env__flap--b" id="f-b"></div>
+    <div class="env__glow" id="glow" aria-hidden="true"></div>
+    <div class="ribbon ribbon--l" aria-hidden="true"></div>
+    <div class="ribbon ribbon--r" aria-hidden="true"></div>
+    <div class="env__top" aria-hidden="true">
+      <p class="env__kicker">بانگهێشتنامەی ئاهەنگی گواستنەوە</p>
+    </div>
     <button class="seal" id="seal" type="button" aria-label="کردنەوەی بانگهێشتنامە"></button>
-    <p class="env__hint" id="env-hint">دەستم لێ بدە بۆ کردنەوە</p>
+    <div class="env__bottom">
+      <p class="env__names" id="env-names"></p>
+      <p class="env__date" id="env-date"></p>
+      <p class="env__hint" id="env-hint"><i aria-hidden="true"></i><span>دەستم لێ بدە بۆ کردنەوە</span></p>
+    </div>
+    <div class="sparks" id="sparks" aria-hidden="true"></div>
   </section>
 
   <main class="page" id="page" aria-hidden="true">
@@ -57,46 +85,51 @@
     <!-- 2 · COVER -->
     <header class="cover" id="cover">
       <div class="cover__img" id="cover-img"></div>
+      <div class="cover__shade" aria-hidden="true"></div>
       <div class="cover__text">
         <p class="cover__lead rv" style="--d:.1s" id="cover-lead"></p>
         <p class="cover__name cover__name--1 rv" style="--d:.4s" id="name1"></p>
         <p class="cover__and rv" style="--d:.7s" id="and">و</p>
         <p class="cover__name cover__name--2 rv" style="--d:.9s" id="name2"></p>
+        <p class="cover__date rv" style="--d:1.2s" id="cover-date"></p>
       </div>
       <a class="cover__down" href="#verse" aria-label="وەرە خوارەوە">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l6 6 6-6M6 12l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <span>وەرە خوارەوە</span>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </header>
 
     <!-- 3 · VERSE -->
     <section class="verse" id="verse">
+      <i class="orn rv" aria-hidden="true"></i>
       <p class="verse__text rv" id="verse-text"></p>
+      <p class="verse__ref rv">سورەتی ڕۆم · ئایەتی ٢١</p>
     </section>
 
     <!-- 4 · DATE (scratch) -->
     <section class="sec date" id="date">
-      <h2 class="title rv">بەرواری ئاهەنگ</h2>
-      <p class="sub rv"><i class="spark">✦</i><span>بۆ بینینی بەروار ئەم سێ خانەیە بسڕەوە</span><i class="spark">✦</i></p>
+      <div class="head rv"><p class="eyebrow">ڕۆژی تایبەت</p><h2 class="title">بەرواری ئاهەنگ</h2></div>
+      <p class="sub rv">بۆ بینینی بەروار، ئەم سێ خانەیە بسڕەوە</p>
       <div class="scratch rv" id="scratch">
         <div class="sc" data-k="day"><div class="sc__box"><b class="sc__num"></b><canvas class="sc__cv"></canvas></div><span class="sc__lbl">ڕۆژ</span></div>
         <div class="sc" data-k="month"><div class="sc__box"><b class="sc__num"></b><canvas class="sc__cv"></canvas></div><span class="sc__lbl">مانگ</span></div>
         <div class="sc" data-k="year"><div class="sc__box"><b class="sc__num"></b><canvas class="sc__cv"></canvas></div><span class="sc__lbl">ساڵ</span></div>
-        <svg class="hand" id="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0 0V8.5a1.5 1.5 0 013 0V11m0-1.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1a6 6 0 01-4.7-2.3L4 15.5a1.5 1.5 0 012.3-1.9L9 16" fill="#fff" stroke="#2d4db3" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg class="hand" id="hand" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11V5.5a1.5 1.5 0 013 0V10m0 0V8.5a1.5 1.5 0 013 0V11m0-1.5a1.5 1.5 0 013 0V15a6 6 0 01-6 6h-1a6 6 0 01-4.7-2.3L4 15.5a1.5 1.5 0 012.3-1.9L9 16" fill="#fff" stroke="#1f3584" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </div>
+      <p class="date__day rv" id="date-day"></p>
       <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
       <div class="cloud-decor cloud-decor--date rv" aria-hidden="true"></div>
     </section>
 
     <!-- 5 · COUNTDOWN -->
     <section class="sec count" id="count">
-      <div class="card rv">
-        <p class="card__title"><i class="spark">✦</i><span>کاتی ماوە بۆ ئاهەنگەکە</span><i class="spark">✦</i></p>
+      <div class="panel panel--navy rv">
+        <p class="panel__k">کاتی ماوە بۆ ئاهەنگەکە</p>
         <div class="cd" id="cd">
-          <div class="cd__box"><b data-u="s">٠٠</b><span>چرکە</span></div>
-          <div class="cd__box"><b data-u="m">٠٠</b><span>خولەک</span></div>
-          <div class="cd__box"><b data-u="h">٠٠</b><span>کاتژمێر</span></div>
           <div class="cd__box"><b data-u="d">٠٠</b><span>ڕۆژ</span></div>
+          <div class="cd__box"><b data-u="h">٠٠</b><span>کاتژمێر</span></div>
+          <div class="cd__box"><b data-u="m">٠٠</b><span>خولەک</span></div>
+          <div class="cd__box"><b data-u="s">٠٠</b><span>چرکە</span></div>
         </div>
       </div>
     </section>
@@ -104,10 +137,11 @@
     <!-- 6 · CALENDAR -->
     <section class="sec cal" id="cal">
       <div class="card rv">
+        <p class="card__eyebrow">ڕۆژەکە لە ڕۆژژمێرەکەتدا هەڵبگرە</p>
         <p class="card__title card__title--lg" id="cal-title"></p>
         <div class="grid" id="cal-grid" role="grid"></div>
-        <a class="btn btn--blue" id="cal-btn" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <a class="btn btn--navy" id="cal-btn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M3.5 10h17M8 3v4M16 3v4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M12 13.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2L9.1 15.3l2-.3z" fill="currentColor"/></svg>
           <span>هەڵگرتنی ڕۆژەکە</span>
         </a>
       </div>
@@ -115,12 +149,13 @@
 
     <!-- 7 · WELCOME LETTER -->
     <section class="sec letter" id="letter">
-      <h2 class="title title--md rv">خۆشحاڵ دەبین بە ئامادەبوونتان</h2>
+      <div class="head rv"><p class="eyebrow">نامەیەک بۆ ئێوە</p><h2 class="title">خۆشحاڵ دەبین بە ئامادەبوونتان</h2></div>
       <div class="lt rv" id="lt">
         <div class="lt__paper">
           <h3 id="lt-h"></h3>
           <p id="lt-p1"></p>
           <p id="lt-p2"></p>
+          <p class="lt__sign" id="lt-sign"></p>
         </div>
         <div class="lt__pocket"></div>
       </div>
@@ -129,49 +164,60 @@
     <!-- 8 · TIMELINE -->
     <section class="sec prog" id="prog">
       <div class="cloud-decor cloud-decor--prog" data-par="-.10" aria-hidden="true"></div>
-      <h2 class="title rv">بەرنامەی ئاهەنگەکە</h2>
+      <div class="head rv"><p class="eyebrow">شەوەکەمان بە کات</p><h2 class="title">بەرنامەی ئاهەنگەکە</h2></div>
       <ol class="tl" id="tl"></ol>
       <div class="cloud-decor cloud-decor--prog2" data-par=".12" aria-hidden="true"></div>
     </section>
 
     <!-- 9 · LOCATION -->
     <section class="sec loc" id="loc">
-      <h2 class="title rv">شوێنی ئاهەنگ</h2>
-      <svg class="pin rv" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z" fill="#2d4db3"/><circle cx="12" cy="10" r="2.7" fill="#fff"/></svg>
-      <p class="loc__name rv" id="loc-name"></p>
-      <p class="loc__addr rv" id="loc-addr"></p>
-      <div class="map rv" id="map"></div>
-      <a class="btn btn--blue rv" id="map-btn" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="10" r="2.5" fill="currentColor"/></svg>
-        <span>کردنەوە لە نەخشە</span>
-      </a>
+      <div class="head rv"><p class="eyebrow">چاوەڕێتان دەکەین لە</p><h2 class="title">شوێنی ئاهەنگ</h2></div>
+      <div class="venue rv">
+        <div class="map" id="map"></div>
+        <div class="venue__info">
+          <svg class="pin" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 10-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.7" fill="#fff"/></svg>
+          <p class="loc__name" id="loc-name"></p>
+          <p class="loc__addr" id="loc-addr"></p>
+          <a class="btn btn--navy" id="map-btn" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l18-8-8 18-2-8z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+            <span>ڕێنمایی بۆ شوێنەکە</span>
+          </a>
+        </div>
+      </div>
     </section>
 
     <!-- 10 · DRESS CODE -->
     <section class="sec dress" id="dress">
-      <h2 class="title rv">شێوازی پۆشاک</h2>
-      <div class="couple rv" id="couple"></div>
+      <div class="head rv"><p class="eyebrow">بۆ شەوێکی جوان</p><h2 class="title">شێوازی پۆشاک</h2></div>
+      <div class="couple-wrap rv"><div class="couple" id="couple"></div></div>
       <div class="card card--soft rv">
         <p class="card__title card__title--md">پۆشاکی فەرمی</p>
         <p class="card__text" id="dress-text"></p>
+        <p class="card__eyebrow card__eyebrow--sp">ڕەنگە پێشنیارکراوەکان</p>
+        <div class="sw" id="sw"></div>
       </div>
-      <p class="sub sub--tight rv">ڕەنگە پێشنیارکراوەکانی ئاهەنگ</p>
-      <div class="sw rv" id="sw"></div>
     </section>
 
     <!-- 11 · RSVP -->
     <section class="sec rsvp" id="rsvp">
-      <a class="btn btn--wa rv" id="wa-btn" target="_blank" rel="noopener">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg>
-        <span>دڵنیاکردنەوەی ئامادەبوون لە واتسئاپ</span>
-      </a>
+      <div class="panel panel--ivory rv">
+        <svg class="rsvp__icon" viewBox="0 0 48 48" aria-hidden="true"><rect x="6" y="12" width="36" height="26" rx="4" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 14l17 13 17-13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M24 33.5c-3.2-2.2-5.4-4-5.4-6.2a2.7 2.7 0 015.4-.6 2.7 2.7 0 015.4.6c0 2.2-2.2 4-5.4 6.2z" fill="#c99536"/></svg>
+        <h2 class="title title--sm">دڵنیاکردنەوەی ئامادەبوون</h2>
+        <p class="rsvp__note" id="rsvp-note"></p>
+        <a class="btn btn--wa" id="wa-btn" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 00-8.6 15.1L2 22l5-1.3A10 10 0 1012 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.4.2.5.3.1.2.1.7-.1 1.3z"/></svg>
+          <span>دڵنیاکردنەوە لە واتسئاپ</span>
+        </a>
+      </div>
     </section>
 
     <!-- 12 · CLOSING -->
     <footer class="sec close" id="close">
       <p class="close__text rv" id="close-text"></p>
-      <h2 class="title title--xl rv">بەخۆشحاڵییەوە چاوەڕێتانین</h2>
+      <h2 class="close__title rv">بەخۆشحاڵییەوە چاوەڕێتانین</h2>
       <div class="photo rv" id="photo"></div>
+      <p class="close__names rv" id="close-names"></p>
+      <p class="close__date rv" id="close-date"></p>
     </footer>
   </main>
 
