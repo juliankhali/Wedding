@@ -5,7 +5,7 @@
 const CONFIG = {
   initials: "T&A",                    // signature on the clasp
   names: ["تاوێر", "ئایە"],          // first name flies in from the left, second from the right
-  eventDate: "2026-10-17T17:30:00",   // local time of the venue (ISO)
+  eventDate: "2026-12-12T17:30:00",   // local time of the venue (ISO)
   music: {
     youtube: "-dTvseRSrbY",           // YouTube video id of the song ("Buke Delale"); "" to disable
     url: ""                           // or your own mp3 file (e.g. "music.mp3"); used instead of YouTube when set
