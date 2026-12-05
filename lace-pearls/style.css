@@ -179,3 +179,9 @@ body.done .intro{display:none}
 /* names not given yet: show an elegant blank line where each name will go */
 .names .n:empty{display:inline-block;width:2.6em;height:.9em;border-bottom:1.5px dashed rgba(176,141,92,.75);vertical-align:middle}
 .sig:empty::before{content:"♡";opacity:.6}
+
+/* Kurdish lines: never letter-spaced; names in Kurdish use the Naskh face */
+.std.ku{font-size:19px;letter-spacing:0;padding-left:0;font-weight:700}
+.names{font-family:var(--display);font-weight:700}
+.names .amp{font-family:var(--script)}
+.thanks{font-family:var(--display);font-size:20px;text-align:center;line-height:1.6;margin-top:6px;color:#a8875a;text-shadow:0 1px 0 #fff}

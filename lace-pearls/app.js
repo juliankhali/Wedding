@@ -3,8 +3,8 @@
    EDIT ONLY THE CONFIG BLOCK: names, date, venue, map, music and every text.
    ===================================================================== */
 const CONFIG = {
-  initials: "",                       // signature on the clasp (blank until the couple's names are given)
-  names: ["", ""],                  // couple's names (blank for now); first flies in from the left, second from the right
+  initials: "T&A",                    // signature on the clasp
+  names: ["تاوێر", "ئایە"],          // first name flies in from the left, second from the right
   eventDate: "2026-10-17T17:30:00",   // local time of the venue (ISO)
   music: {
     youtube: "-dTvseRSrbY",           // YouTube video id of the song ("Buke Delale"); "" to disable
@@ -23,16 +23,16 @@ const CONFIG = {
   /* ---- All visible text ---- */
   text: {
     openInvite: "کردنەوەی بانگهێشتنامە",
-    invite: "بانگهێشتنامە", occasion: "ئاهەنگی هاوسەرگیری",
+    invite: "بانگهێشتنامە", occasion: "ڕێورەسمی ئەڵقە گۆڕینەوە", bismillah: "بە ناوی خوای میهرەبان",
     prev: "پێشوو", next: "دواتر",
     tapHint: "دەستی لێبدە بۆ لاپەڕەی دواتر",
     whenTitle: "ڕێکەوت و کات", hour: "کاتژمێر", countLine: "هەتا ڕۆژی بەختەوەری ماوە",
     days: "ڕۆژ", hours: "کاتژمێر", minutes: "خولەک", seconds: "چرکە", countDone: "ئەمڕۆ ڕۆژی بەختەوەرییە",
     venueTitle: "شوێنی ئاهەنگ", directions: "ڕێنمایی لە نەخشە", mapTap: "بۆ کردنەوە لە گووگڵ ماپس دەستی لێبدە",
-    joinLine: "خۆشحاڵ دەبین بە ئامادەبوونی بەڕێزتان لە شیرینیەکەمان",
+    joinLine: "بە خۆشحاڵییەوە بانگهێشتتان دەکەین بۆ ئامادەبوون لە ڕێورەسمی ئەڵقە گۆڕینەوەی",
     welcomeTitle: "بەخێربێن",
     welcomeText: "هاتنتان جوانترین دیاریی ئەم ڕۆژەیە. بە دڵێکی پڕ لە خۆشەویستییەوە چاوەڕێتان دەکەین.",
-    footThanks: "سوپاس بۆ ئامادەبوونتان لە ڕۆژی تایبەتی ئێمە"
+    footThanks: "ئامادەبوونتان مایەی شادی و شانازیمانە"
   }
 };
 
@@ -165,7 +165,7 @@ function fillText() {
   $("#vName").textContent = CONFIG.venue.name; $("#vAddress").textContent = CONFIG.venue.address;
   $("#directions").href = CONFIG.venue.mapsUrl; $("#mapHit").href = CONFIG.venue.mapsUrl;
   if (CONFIG.venue.mapEmbedUrl) { const f = $("#mapFrame"); f.src = CONFIG.venue.mapEmbedUrl; f.hidden = false; }   // live Google map picture
-  document.title = a && b ? `${a} & ${b}` : TX.invite;
+  document.title = a && b ? `${a} و ${b}` : TX.invite;
 }
 
 /* ---------- Countdown ---------- */
