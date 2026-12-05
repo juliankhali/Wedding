@@ -186,3 +186,24 @@ body.done .intro{display:none}
 .names .amp{font-family:var(--script)}
 .thanks{font-family:var(--display);font-size:20px;text-align:center;line-height:1.6;margin-top:6px;color:#a8875a;text-shadow:0 1px 0 #fff}
 .poem-names{display:inline-block;font-family:var(--display);font-weight:700;font-size:34px;line-height:1.6;color:#a8875a;text-shadow:0 1px 0 #fff}
+
+/* ===== Inside pages: textured paper + gold line-art roses (no embossed arch) ===== */
+.page .frame-bg{background-image:none!important;border-radius:6px;overflow:hidden;
+  background:
+    radial-gradient(ellipse 40% 26% at 82% 30%,rgba(196,214,160,.20),transparent 70%),
+    radial-gradient(ellipse 34% 22% at 18% 72%,rgba(196,214,160,.18),transparent 70%),
+    var(--grain),
+    #fbfaf3!important;
+  box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 18px 40px -18px rgba(70,90,40,.35),0 2px 6px rgba(70,90,40,.12)}
+.page .frame-bg::before{content:"";position:absolute;inset:0;opacity:.55;pointer-events:none;
+  background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='300' height='300'><filter id='p'><feTurbulence type='fractalNoise' baseFrequency='.02 .5' numOctaves='3' seed='4'/><feColorMatrix values='0 0 0 0 .55 0 0 0 0 .5 0 0 0 0 .35 0 0 0 .09 0'/></filter><rect width='100%' height='100%' filter='url(%23p)'/></svg>")}
+.page .frame-bg::after{content:"";position:absolute;inset:14px;border:1px solid rgba(176,138,74,.55);outline:1px solid rgba(176,138,74,.3);outline-offset:4px;pointer-events:none}
+.page .corner{width:72%;z-index:4}
+.page .corner.tl{left:-2px;top:-2px}
+.page .corner.br{right:-2px;bottom:-2px}
+.page .copy{padding:150px 34px 120px;color:#6b5330}
+.page .h,.page .accent,.page .kicker,.page .poem,.page .hero-date,.page .occ,.page .std{color:#6b5330;text-shadow:none}
+.page .invite{background:linear-gradient(115deg,#8a6326,#c9a053 40%,#e8cf8e 52%,#a87b36 75%,#8a6326);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-shadow:none;filter:drop-shadow(0 1px 0 rgba(255,255,255,.8))}
+.page .names{color:#5a4524;text-shadow:none}
+.page .names .amp,.page .poem-names{color:#b08a4a}
+.page .orn{filter:sepia(.6) saturate(1.4) hue-rotate(-10deg)}
