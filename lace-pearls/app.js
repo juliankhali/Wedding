@@ -12,8 +12,8 @@ const CONFIG = {
   },
   venue: {
     name: "مزگەوتی هیوا سیتی",            // Mzgawti Hiwa City
-    address: "",
-    city: "",
+    address: "هەولێر - ڕێگای کۆیە",
+    city: "هەولێر",
     mapsUrl: "https://maps.apple/p/7bxtFDZ6FWsvHp",   // "Directions" button + tap on the map
     mapEmbedUrl: "" // live Google map image; "" = drawn map picture
   },
