@@ -11,9 +11,9 @@ const CONFIG = {
     url: ""                           // or your own mp3 file (e.g. "music.mp3"); used instead of YouTube when set
   },
   venue: {
-    name: "Royal Villa",
-    address: "هەولێر - شەقامی ١٥٠م نزیک مەزرەعەی شێخ باز",
-    city: "هەولێر",
+    name: "مزگەوتی هیوا سیتی",            // Mzgawti Hiwa City
+    address: "",
+    city: "",
     mapsUrl: "https://maps.apple/p/7bxtFDZ6FWsvHp",   // "Directions" button + tap on the map
     mapEmbedUrl: "" // live Google map image; "" = drawn map picture
   },
@@ -160,7 +160,7 @@ function fillText() {
   $("#heroDate").textContent = `${wd} ${ar(d)}/${m}/${ar(y)}`;
   $("#introDate").textContent = `${ar(d)}/${m}/${ar(y)} · ${hm}${TX.timeNote ? " · " + TX.timeNote : ""}`;
   $("#iDate").textContent = `${wd}\n${ar(d)}/${ar(date.getMonth() + 1)}/${ar(y)}`;
-  $("#iPlace").textContent = `${CONFIG.venue.name}\n${CONFIG.venue.city}`;
+  $("#iPlace").textContent = [CONFIG.venue.name, CONFIG.venue.city].filter(Boolean).join("\n");
   $("#iTime").textContent = `${TX.hour}\n${hm}${TX.timeNote ? "\n" + TX.timeNote : ""}`;
   $("#vName").textContent = CONFIG.venue.name; $("#vAddress").textContent = CONFIG.venue.address;
   $("#directions").href = CONFIG.venue.mapsUrl; $("#mapHit").href = CONFIG.venue.mapsUrl;
