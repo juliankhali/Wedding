@@ -5,7 +5,7 @@
 const CONFIG = {
   initials: "T&A",                    // signature on the clasp
   names: ["تاوێر", "ئایە"],          // first name flies in from the left, second from the right
-  eventDate: "2026-12-12T17:30:00",   // local time of the venue (ISO)
+  eventDate: "2026-12-12T18:30:00",   // local time of the venue (ISO)
   music: {
     youtube: "-dTvseRSrbY",           // YouTube video id of the song ("Buke Delale"); "" to disable
     url: ""                           // or your own mp3 file (e.g. "music.mp3"); used instead of YouTube when set
@@ -32,7 +32,7 @@ const CONFIG = {
     joinLine: "بە خۆشحاڵییەوە بانگهێشتتان دەکەین بۆ ئامادەبوون لە ڕێورەسمی ئەڵقە گۆڕینەوەی",
     welcomeTitle: "بەخێربێن",
     welcomeText: "هاتنتان جوانترین دیاریی ئەم ڕۆژەیە. بە دڵێکی پڕ لە خۆشەویستییەوە چاوەڕێتان دەکەین.",
-    footThanks: "ئامادەبوونتان مایەی شادی و شانازیمانە"
+    footThanks: "ئامادەبوونتان مایەی شادی و شانازیمانە", timeNote: "دوای نوێژی عیشا"
   }
 };
 
@@ -158,10 +158,10 @@ function fillText() {
   $("#name1").textContent = a;
   $("#name2").textContent = b;
   $("#heroDate").textContent = `${wd} ${ar(d)}/${m}/${ar(y)}`;
-  $("#introDate").textContent = `${ar(d)}/${m}/${ar(y)} · ${hm}`;
+  $("#introDate").textContent = `${ar(d)}/${m}/${ar(y)} · ${hm}${TX.timeNote ? " · " + TX.timeNote : ""}`;
   $("#iDate").textContent = `${wd}\n${ar(d)}/${ar(date.getMonth() + 1)}/${ar(y)}`;
   $("#iPlace").textContent = `${CONFIG.venue.name}\n${CONFIG.venue.city}`;
-  $("#iTime").textContent = `${TX.hour}\n${hm}`;
+  $("#iTime").textContent = `${TX.hour}\n${hm}${TX.timeNote ? "\n" + TX.timeNote : ""}`;
   $("#vName").textContent = CONFIG.venue.name; $("#vAddress").textContent = CONFIG.venue.address;
   $("#directions").href = CONFIG.venue.mapsUrl; $("#mapHit").href = CONFIG.venue.mapsUrl;
   if (CONFIG.venue.mapEmbedUrl) { const f = $("#mapFrame"); f.src = CONFIG.venue.mapEmbedUrl; f.hidden = false; }   // live Google map picture
