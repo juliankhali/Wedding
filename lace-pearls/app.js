@@ -14,8 +14,8 @@ const CONFIG = {
     name: "Royal Villa",
     address: "هەولێر - شەقامی ١٥٠م نزیک مەزرەعەی شێخ باز",
     city: "هەولێر",
-    mapsUrl: "https://maps.google.com/?q=36.248325,44.114342",   // "Directions" button + tap on the map
-    mapEmbedUrl: "https://maps.google.com/maps?q=36.248325,44.114342&z=16&output=embed" // live Google map image; "" = drawn map picture
+    mapsUrl: "https://maps.apple/p/7bxtFDZ6FWsvHp",   // "Directions" button + tap on the map
+    mapEmbedUrl: "" // live Google map image; "" = drawn map picture
   },
   months: ["کانوونی دووەم", "شوبات", "ئازار", "نیسان", "ئایار", "حوزەیران", "تەمموز", "ئاب", "ئەیلوول", "تشرینی یەکەم", "تشرینی دووەم", "کانوونی یەکەم"],
   weekdays: ["یەکشەممە", "دووشەممە", "سێشەممە", "چوارشەممە", "پێنجشەممە", "هەینی", "شەممە"],
@@ -23,7 +23,7 @@ const CONFIG = {
   /* ---- All visible text ---- */
   text: {
     openInvite: "کردنەوەی بانگهێشتنامە",
-    invite: "بانگهێشتنامە", occasion: "ڕێورەسمی ئەڵقە گۆڕینەوە", bismillah: "بە ناوی خوای میهرەبان",
+    invite: "بانگهێشتنامە", occasion: "ڕێورەسمی ئەڵقە گۆڕینەوەی", bismillah: "بە ناوی خوای میهرەبان",
     prev: "پێشوو", next: "دواتر",
     tapHint: "دەستی لێبدە بۆ لاپەڕەی دواتر",
     whenTitle: "ڕێکەوت و کات", hour: "کاتژمێر", countLine: "هەتا ڕۆژی بەختەوەری ماوە",
