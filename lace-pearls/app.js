@@ -39,6 +39,7 @@ const CONFIG = {
 /* ===================================================================== */
 const $ = s => document.querySelector(s);
 const date = new Date(CONFIG.eventDate), TX = CONFIG.text;
+const target = new Date(CONFIG.eventDate + "+03:00");   // Erbil time, so guests abroad count to the same moment
 const ar = v => String(v).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);          // Eastern Arabic digits
 
 /* Lace, roses, corners, door lace and ornaments are pre-rendered images in /img (made by tools/bake.js),
@@ -170,7 +171,7 @@ function fillText() {
 
 /* ---------- Countdown ---------- */
 function tick() {
-  const s = Math.max(0, Math.floor((date - Date.now()) / 1000)), p = n => ar(String(n).padStart(2, "0"));
+  const s = Math.max(0, Math.floor((target - Date.now()) / 1000)), p = n => ar(String(n).padStart(2, "0"));
   $("#cd-d").textContent = p(Math.floor(s / 86400)); $("#cd-h").textContent = p(Math.floor(s % 86400 / 3600));
   $("#cd-m").textContent = p(Math.floor(s % 3600 / 60)); $("#cd-s").textContent = p(s % 60);
   if (!s) document.querySelector('[data-t="countLine"]').textContent = TX.countDone;
@@ -208,7 +209,8 @@ function warmPages() {
 
 /* ---------- Init ---------- */
 fillText(); tick();
-document.querySelectorAll("img").forEach(i => i.decode && i.decode().catch(() => {}));   // decode every picture up front so page changes never stall setInterval(tick, 1000);
+document.querySelectorAll("img").forEach(i => i.decode && i.decode().catch(() => {}));   // decode every picture up front so page changes never stall
+setInterval(tick, 1000);
 requestAnimationFrame(refresh);
 let rz; addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { refresh(); showHint(); }, 120); });
 if (document.fonts && document.fonts.ready) document.fonts.ready.then(refresh);
