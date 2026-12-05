@@ -207,3 +207,27 @@ body.done .intro{display:none}
 .page .names{color:#5a4524;text-shadow:none}
 .page .names .amp,.page .poem-names{color:#b08a4a}
 .page .orn{filter:sepia(.6) saturate(1.4) hue-rotate(-10deg)}
+
+/* ===== Mobile browsers: everything scales with the visible screen height (browser bars included) ===== */
+.page .corner{width:min(62%,27svh)}
+.page .copy{padding:clamp(64px,15svh,150px) 28px clamp(56px,12svh,120px);gap:clamp(6px,1.6svh,16px)}
+.page .invite{font-size:clamp(34px,6.6svh,58px)}
+.page .names{font-size:clamp(42px,8svh,68px)}
+.page .names .amp{font-size:clamp(28px,5svh,44px)}
+.page .hero-date{font-size:clamp(19px,3.1svh,27px)}
+.page .occ{font-size:clamp(18px,2.9svh,25px)}
+.page .std.ku{font-size:clamp(15px,2.2svh,19px)}
+.page .poem{font-size:clamp(14.5px,2.35svh,20px);line-height:1.65}
+.page .poem-names{font-size:clamp(24px,4svh,34px)}
+.page .h{font-size:clamp(23px,3.8svh,31px)}
+.page .accent{font-size:clamp(17px,2.9svh,26px)}
+.page .venue-name{font-size:clamp(24px,4svh,34px)}
+.trio p{font-size:clamp(12.5px,2svh,17px)}
+.trio .ico{transform:scale(clamp(.78,calc(100svh / 932px),1))}
+.count{gap:clamp(5px,1vh,9px)}
+.cell b{font-size:clamp(19px,3.3svh,28px)}
+.cell small{font-size:clamp(11.5px,1.7svh,15px)}
+.map{flex-shrink:0;width:min(100%,calc(30svh * 16 / 11))}
+/* front: the date line wraps instead of running off narrow screens */
+.frost{white-space:normal;text-align:center;max-width:calc(100% - 32px);font-size:clamp(14.5px,4.3vw,20px);line-height:1.6;padding:8px 18px}
+.intro-bottom{bottom:max(28px,calc(env(safe-area-inset-bottom) + 18px))}
