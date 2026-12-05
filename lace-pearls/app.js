@@ -43,7 +43,7 @@ const ar = v => String(v).replace(/\d/g, d => "٠١٢٣٤٥٦٧٨٩"[d]);       
 
 /* Lace, roses, corners, door lace and ornaments are pre-rendered images in /img (made by tools/bake.js),
    so the page never runs SVG lighting filters while you use it. */
-const pearls = list => list.map(([x, y, r]) => `<circle cx="${+x + .7}" cy="${+y + 1.1}" r="${r}" fill="rgba(120,90,70,.32)"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#pearl)"/><circle cx="${x - r*.3}" cy="${y - r*.34}" r="${r*.26}" fill="#fff" opacity=".95"/>`).join("");
+const pearls = list => list.map(([x, y, r]) => `<circle cx="${+x + .7}" cy="${+y + 1.1}" r="${r}" fill="rgba(101,121,59,.32)"/><circle cx="${x}" cy="${y}" r="${r}" fill="url(#pearl)"/><circle cx="${x - r*.3}" cy="${y - r*.34}" r="${r*.26}" fill="#fff" opacity=".95"/>`).join("");
 
 /* ---------- Page frame: raised double line, arch with ogee (inward-notched) shoulders ---------- */
 function framePath(w, h, i, n) {
@@ -57,10 +57,10 @@ function drawFrames() {                      /* the embossed frame is drawn once
   const st = document.querySelector(".stage"), w = st.clientWidth, h = st.clientHeight; if (!w || frameKey === w + "x" + h) return;
   frameKey = w + "x" + h;
   const EF = 'filter="url(#emboss)"';
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>${document.getElementById("emboss").outerHTML}<radialGradient id="face" cx="50%" cy="20%" r="90%"><stop offset="0" stop-color="#FBF7F1"/><stop offset="1" stop-color="#F2EADF"/></radialGradient></defs>` +
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs>${document.getElementById("emboss").outerHTML}<radialGradient id="face" cx="50%" cy="20%" r="90%"><stop offset="0" stop-color="#F8FCF0"/><stop offset="1" stop-color="#ECF4DD"/></radialGradient></defs>` +
     `<path d="${framePath(w, h, 8, 26)}" fill="url(#face)" opacity=".7"/>` +
-    `<path d="${framePath(w, h, 10, 26)}" fill="none" stroke="#F4ECE4" stroke-width="9" stroke-linejoin="round" ${EF}/>` +
-    `<path d="${framePath(w, h, 24, 24)}" fill="none" stroke="#F4ECE4" stroke-width="3" stroke-linejoin="round" ${EF}/>` +
+    `<path d="${framePath(w, h, 10, 26)}" fill="none" stroke="#EFF5E3" stroke-width="9" stroke-linejoin="round" ${EF}/>` +
+    `<path d="${framePath(w, h, 24, 24)}" fill="none" stroke="#EFF5E3" stroke-width="3" stroke-linejoin="round" ${EF}/>` +
     `<path d="${framePath(w, h, 19, 25)}" fill="none" stroke="rgba(201,174,133,.7)" stroke-width=".7" stroke-linejoin="round"/></svg>`;
   const img = new Image();
   img.onload = () => {
